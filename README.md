@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="https://github.com/debobrotachanda">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=8FD3FF&center=true&vCenter=true&width=640&lines=Data+Scientist+%C2%B7+ML+%C2%B7+NLP;Python+%C2%B7+SQL+%C2%B7+Pandas+%C2%B7+Power+BI;Shipping+Forge+apps+for+Jira+%26+Rovo;Turning+messy+data+into+decisions" alt="Typing intro" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3200&pause=900&color=8FD3FF&center=true&vCenter=true&width=640&lines=Data+Scientist+%C2%B7+ML+%C2%B7+NLP;XGBoost+%C2%B7+scikit--learn+%C2%B7+TF--IDF;Shipping+ML+models+to+production;Turning+messy+data+into+decisions" alt="Typing intro" />
   </a>
 </p>
 
@@ -22,7 +22,7 @@
 - Data scientist who turns messy data into decisions.
 - I clean, shape and analyse data with **Python (Pandas, NumPy)** and **SQL**, and build dashboards in **Power BI** and **Tableau**.
 - I work on **machine learning, statistics and NLP** with **PyTorch**, and build AI-powered tools on top of them.
-- Latest build: **[Unblock](https://github.com/debobrotachanda/unblock)**, a Forge app for Jira that finds stuck work and suggests the next step, with a Rovo agent and MCP tools. Built for Atlassian Codegeist 2026.
+- Latest build: **[Unblock](https://github.com/debobrotachanda/unblock)**, an **XGBoost model trained on 28,835 real Jira issues** that predicts which work will get stuck (ROC AUC 0.76 against 0.52 for a baseline). I ported it to JavaScript to run in production inside Atlassian Forge, with per-prediction explanations and training reproduced in CI. Built for Atlassian Codegeist 2026.
 
 ### Tech I use
 
@@ -33,6 +33,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="Pandas" />
   <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy" />
+  <img src="https://img.shields.io/badge/XGBoost-1F6FB2?style=flat-square&logo=xgboost&logoColor=white" alt="XGBoost" />
   <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch" />
   <img src="https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square&logo=powerbi&logoColor=black" alt="Power BI" />
   <img src="https://img.shields.io/badge/Tableau-E97627?style=flat-square&logo=tableau&logoColor=white" alt="Tableau" />
@@ -49,6 +50,14 @@
     <img src="https://github-readme-stats.vercel.app/api/pin/?username=debobrotachanda&repo=unblock&theme=tokyonight&hide_border=true" alt="Unblock repo card" />
   </a>
 </p>
+
+| Unblock: ML in production | |
+|---|---|
+| **Problem** | 38% of Jira issues take over 30 days or stall, and priority alone can't predict which (AUC 0.52) |
+| **Data** | 28,835 real Jira issues from Apache Spark, Hadoop, HBase and Cassandra |
+| **Model** | TF-IDF + engineered features → XGBoost (350 trees) |
+| **Result** | ROC AUC **0.756** · 77% precision in the top 10% · 0.61–0.71 AUC on unseen projects |
+| **Production** | Custom JavaScript runtime inside Atlassian Forge · explanations per prediction · retrained in GitHub Actions |
 
 <p align="center">
   <a href="https://youtu.be/_OrXGpyR23A">Watch the 2-minute demo</a> ·
